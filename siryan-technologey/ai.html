@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMO — المساعد الذكي | Siryan Technology</title>
+<meta name="description" content="تحدث مع OMO المساعد الذكي لاقتراح أفضل لابتوب أو جوال أو جهاز لوحي أو إلكتروني حسب ميزانيتك واحتياجك.">
+<meta name="keywords" content="OMO, ذكاء اصطناعي, مساعد ذكي, اقتراح جهاز, اختيار لابتوب, اختيار جوال, Siryan Technology">
+<meta property="og:title" content="OMO — المساعد الذكي لاختيار جهازك">
+<meta property="og:description" content="أجب على 4 أسئلة سريعة واحصل على أفضل توصية جهاز مناسب لميزانيتك.">
+<meta property="og:image" content="assets/og-image.svg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" }}</script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header class="header">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs>
+      <path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="none" stroke="url(#lg)" stroke-width="2"/>
+      <path d="M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Siryan <b>Technology</b></span></a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="shop.html">المتجر</a>
+      <a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+      <a href="ai.html" class="ai-link"> OMO</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> <span style="color:var(--cyan)">OMO</span></div>
+    <h1>مرحباً! أنا <span>OMO</span> </h1>
+    <p>مساعدك الذكي لاختيار الجهاز المثالي. سأسألك 4 أسئلة سريعة وسأقترح عليك الأفضل.</p>
+  </div>
+
+  <div class="ai-wrap">
+    <div class="chat-card">
+      <div class="chat-head">
+        <div class="chat-avatar">O</div>
+        <div>
+          <h3>OMO — المساعد الذكي</h3>
+          <p>متاح الآن</p>
+        </div>
+      </div>
+      <div class="chat-body" id="chat-body"></div>
+      <div class="chat-options" id="chat-options"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container"><div class="copyright">© 2025 Siryan Technology — جميع الحقوق محفوظة.</div></div>
+</footer>
+<a href="https://wa.me/963984900271" class="wa-float">💬</a>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/ai.js"></script>
+<script type="module" src="assets/scene.js"></script>
+</body>
+</html>

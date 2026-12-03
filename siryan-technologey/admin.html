@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة | Siryan Technology</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z' fill='none' stroke='%230284c7' stroke-width='2'/><path d='M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33' fill='none' stroke='%230284c7' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin-page">
+
+<!-- LOGIN -->
+<div class="login-screen" id="login-screen">
+  <form id="login-form">
+    <h1>🔐 لوحة الإدارة</h1>
+    <p>Siryan Technology</p>
+    <input type="password" id="admin-pass" placeholder="كلمة المرور" required autocomplete="current-password">
+    <div class="login-error" id="login-error">❌ كلمة المرور غير صحيحة</div>
+    <button type="submit" style="margin-top:12px">دخول</button>
+    <div class="hint">كلمة المرور التجريبية: <b>admin123</b></div>
+  </form>
+</div>
+
+<!-- PANEL -->
+<div class="admin-panel hidden" id="admin-panel">
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      Siryan Admin
+      <small>لوحة تحكم</small>
+    </div>
+    <nav>
+      <button data-tab="dashboard" class="active">📊 لوحة التحكم</button>
+      <button data-tab="products">📦 المنتجات</button>
+      <button data-tab="discounts">الخصومات</button>
+      <button data-tab="orders"> الطلبات</button>
+      <button data-tab="settings">⚙️ الإعدادات</button>
+    </nav>
+    <button id="logout-btn">🚪 تسجيل الخروج</button>
+  </aside>
+
+  <main class="admin-main">
+    <!-- DASHBOARD -->
+    <section data-tab-content="dashboard" class="tab-content active">
+      <h1>لوحة التحكم</h1>
+      <div class="stats-grid">
+        <div class="stat-card brand"><small>إجمالي المبيعات</small><b id="stat-revenue">$0</b></div>
+        <div class="stat-card"><small>عدد الطلبات</small><b id="stat-orders">0</b></div>
+        <div class="stat-card"><small>عدد المنتجات</small><b id="stat-products">0</b></div>
+        <div class="stat-card"><small>متوسط الطلب</small><b id="stat-avg">$0</b></div>
+      </div>
+      <div class="chart-card">
+        <h3>📈 المبيعات آخر 7 أيام</h3>
+        <div class="bar-chart" id="sales-chart"></div>
+      </div>
+      <div class="recent-orders">
+        <h3> أحدث الطلبات</h3>
+        <div id="recent-orders-list"></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section data-tab-content="products" class="tab-content">
+      <div class="tab-head">
+        <h1>📦 المنتجات</h1>
+        <button id="add-product-btn" class="btn-add">➕ إضافة منتج جديد</button>
+      </div>
+      <div class="products-table-wrap">
+        <table id="products-table" class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الأيقونة</th>
+              <th>الاسم</th>
+              <th>الفئة</th>
+              <th>السعر</th>
+              <th>خصم</th>
+              <th>الحالة</th>
+              <th>جديد</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DISCOUNTS -->
+    <section data-tab-content="discounts" class="tab-content">
+      <h1> إدارة الخصومات</h1>
+      <p style="color:var(--ink-500);margin-bottom:20px;font-size:.9rem">عدّل نسبة الخصم على أي منتج (0-100%). تظهر تلقائياً على المتجر والصفحة الرئيسية.</p>
+      <div class="discounts-list" id="discounts-list"></div>
+    </section>
+
+    <!-- ORDERS -->
+    <section data-tab-content="orders" class="tab-content">
+      <h1> الطلبات</h1>
+      <p style="color:var(--ink-500);margin-bottom:20px;font-size:.9rem">جميع الطلبات التي تمت من المتجر عبر بوابة شام كاش.</p>
+      <div class="recent-orders">
+        <div id="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section data-tab-content="settings" class="tab-content">
+      <h1>⚙️ الإعدادات</h1>
+
+      <div class="settings-section">
+        <h3>🔑 تغيير كلمة المرور</h3>
+        <p>كلمة مرور لوحة الإدارة. الافتراضية: <b style="font-family:ui-monospace,monospace;color:var(--brand-700)">admin123</b></p>
+        <div class="form-row">
+          <input type="password" id="new-pass" placeholder="كلمة المرور الجديدة (4 أحرف على الأقل)">
+          <button class="btn-secondary" id="change-pass-btn">تحديث</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>💾 النسخ الاحتياطي والاستيراد</h3>
+        <p>صدّر جميع المنتجات والطلبات كملف JSON، أو استورد ملفاً سابقاً.</p>
+        <div class="form-row">
+          <button class="btn-secondary" id="export-btn">📥 تصدير البيانات</button>
+          <label class="btn-secondary" style="cursor:pointer">
+            📤 استيراد ملف
+            <input type="file" id="import-file" accept=".json" style="display:none">
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>🔄 استعادة المنتجات الافتراضية</h3>
+        <p>سيؤدي هذا إلى حذف جميع المنتجات التي أضفتها أو عدّلتها واستعادة القائمة الأصلية.</p>
+        <button class="btn-danger" id="reset-products-btn">↺ استعادة المنتجات الافتراضية</button>
+      </div>
+
+      <div class="settings-section">
+        <h3> حذف جميع الطلبات</h3>
+        <p>سيتم مسح سجل الطلبات وبيانات لوحة التحكم نهائياً.</p>
+        <button class="btn-danger" id="clear-orders-btn">❌ حذف جميع الطلبات</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal hidden" id="product-modal">
+  <form id="product-form">
+    <h3>
+      <span id="modal-title">إضافة منتج جديد</span>
+      <button type="button" id="close-modal" aria-label="إغلاق">✕</button>
+    </h3>
+
+    <div class="modal-grid">
+      <div>
+        <label>رقم المنتج *</label>
+        <input type="text" name="id" required placeholder="مثال: P001" style="font-family:ui-monospace,monospace">
+      </div>
+      <div>
+        <label>الفئة *</label>
+        <select name="category" required>
+          <option value="laptops">💻 لابتوبات</option>
+          <option value="mobiles">📱 جوالات</option>
+          <option value="tablets">📟 أجهزة لوحية</option>
+          <option value="electronics">🎧 إلكترونيات</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>اسم المنتج *</label>
+        <input type="text" name="name" required placeholder="مثال: iPhone 16 Pro">
+      </div>
+      <div>
+        <label>العلامة التجارية</label>
+        <input type="text" name="brand" placeholder="مثال: Apple">
+      </div>
+      <div>
+        <label>السعر ($) *</label>
+        <input type="number" name="price" min="0" step="1" required placeholder="0">
+      </div>
+      <div>
+        <label>نسبة الخصم %</label>
+        <input type="number" name="discount" min="0" max="100" value="0" placeholder="0">
+      </div>
+      <div>
+        <label>الحالة</label>
+        <select name="condition">
+          <option value="new">جديد</option>
+          <option value="used">مستعمل</option>
+        </select>
+      </div>
+      <div>
+        <label>الأيقونة (إيموجي)</label>
+        <input type="text" name="icon" value="📦" maxlength="4" placeholder="📦">
+      </div>
+      <div>
+        <label>التقييم (1-5)</label>
+        <select name="rating">
+          <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+          <option value="4">⭐⭐⭐⭐ (4)</option>
+          <option value="3">⭐⭐⭐ (3)</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>رابط الصورة (اختياري)</label>
+        <input type="url" name="image" placeholder="https://example.com/image.jpg">
+      </div>
+      <div class="full">
+        <label>المواصفات</label>
+        <textarea name="specs" placeholder="مثال: A18 Pro · 256GB · Titanium"></textarea>
+      </div>
+      <div class="full">
+        <div class="checkbox-row">
+          <label><input type="checkbox" name="isNew">  منتج جديد (يظهر بشارة "جديد")</label>
+          <label><input type="checkbox" name="isFeatured"> ⭐ مميز (يظهر في الصفحة الرئيسية)</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="submit" class="btn-primary">💾 حفظ</button>
+      <button type="button" class="btn-secondary" id="cancel-modal">إلغاء</button>
+    </div>
+  </form>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

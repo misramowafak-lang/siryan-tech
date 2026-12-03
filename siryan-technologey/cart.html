@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السلة والدفع | Siryan Technology</title>
+<meta name="description" content="راجع سلة التسوق وأتمم الدفع بأمان عبر شام كاش (QR أو 16 رقم).">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z' fill='none' stroke='%230284c7' stroke-width='2'/><path d='M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33' fill='none' stroke='%230284c7' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" }}</script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header class="header">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>
+      <path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="none" stroke="url(#lg)" stroke-width="2"/>
+      <path d="M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Siryan <b>Technology</b></span></a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="shop.html">المتجر</a>
+      <a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+      <a href="ai.html" class="ai-link">OMO</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> <span style="color:var(--brand-700)">السلة</span></div>
+    <h1>سلة <span>التسوق</span></h1>
+    <p>راجع منتجاتك وأتمم الدفع عبر شام كاش.</p>
+  </div>
+
+  <div class="cart-layout">
+    <div class="cart-items" id="cart-items"></div>
+
+    <aside class="cart-summary">
+      <h3>💳 ملخص الطلب</h3>
+      <div class="summary-row"><span>المجموع الفرعي</span><b id="subtotal">$0</b></div>
+      <div class="summary-row"><span>الشحن</span><b>مجاني 🚚</b></div>
+      <div class="summary-row total"><span>الإجمالي</span><b id="total">$0</b></div>
+
+      <div class="pay-methods">
+        <h4>💚 الدفع عبر شام كاش</h4>
+        <div class="pay-tabs">
+          <button type="button" data-tab="qr" class="active">📷 رمز QR</button>
+          <button type="button" data-tab="code">🔢 16 رقم</button>
+        </div>
+
+        <div class="pay-panel" id="pay-qr">
+          <div class="qr-box" id="qr-box"></div>
+          <p>امسح الرمز باستخدام تطبيق <b>شام كاش</b></p>
+        </div>
+
+        <div class="pay-panel hidden" id="pay-code">
+          <label for="sham-code">رمز شام كاش (16 رقم)</label>
+          <input type="text" id="sham-code" maxlength="19" placeholder="XXXX-XXXX-XXXX-XXXX" inputmode="numeric" autocomplete="off">
+          <button type="button" class="btn btn-primary" id="pay-now">ادفع الآن</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span>Siryan <b>Technology</b></span></div>
+        <p class="tagline">وجهتك الأولى لأحدث الأجهزة الإلكترونية الأصلية بأفضل الأسعار والجودة في سوريا.</p>
+        <div class="social">
+          <a href="#" title="Facebook" aria-label="Facebook"></a>
+          <a href="#" title="Instagram" aria-label="Instagram"></a>
+          <a href="#" title="Twitter" aria-label="Twitter"></a>
+          <a href="https://wa.me/963984900271" title="WhatsApp" aria-label="WhatsApp"></a>
+        </div>
+      </div>
+      <div><h4>روابط سريعة</h4>
+        <p><a href="index.html">الرئيسية</a></p><p><a href="shop.html">المتجر</a></p>
+        <p><a href="about.html">من نحن</a></p><p><a href="contact.html">تواصل</a></p></div>
+      <div><h4>الفئات</h4>
+        <p><a href="shop.html#laptops">لابتوبات</a></p><p><a href="shop.html#mobiles">جوالات</a></p>
+        <p><a href="shop.html#tablets">لوحية</a></p><p><a href="shop.html#electronics">إلكترونيات</a></p></div>
+      <div><h4>تواصل</h4>
+        <p>📍 دمشق، سوريا</p><p>📞 +963 984 900 271</p>
+        <p>✉️ info@siryan-tech.com</p><p>🕐 السبت – الخميس: 9ص – 10م</p></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copyright">© 2025 Siryan Technology — جميع الحقوق محفوظة</div>
+      <div class="pay-logos">
+        <span>شام كاش</span><span>Visa</span><span>Mastercard</span><span>الدفع عند الاستلام</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/963984900271" class="wa-float" title="واتساب">💬</a>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script type="module" src="assets/scene.js"></script>
+</body>
+</html>

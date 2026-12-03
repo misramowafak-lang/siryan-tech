@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siryan Technology | متجر الإلكترونيات الأول</title>
+<meta name="description" content="Siryan Technology — متجرك الأول للإلكترونيات: لابتوبات، جوالات، أجهزة لوحية وإلكترونيات بأفضل الأسعار. توصيل سريع وضمان موثوق.">
+<meta name="keywords" content="متجر إلكترونيات, لابتوب, جوال, ايباد, سيريان تكنولوجي, Siryan Technology, الكترونيات, موبايلات, أجهزة لوحية">
+<meta name="author" content="Siryan Technology">
+<meta name="theme-color" content="#f8fbff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siryan Technology">
+<meta property="og:title" content="Siryan Technology | متجر الإلكترونيات الأول">
+<meta property="og:description" content="لابتوبات، جوالات، أجهزة لوحية وإلكترونيات بأفضل الأسعار — اكتشف الآن">
+<meta property="og:image" content="assets/og-image.svg">
+<meta property="og:url" content="https://siryan-technology.com/">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Siryan Technology | متجر الإلكترونيات الأول">
+<meta name="twitter:description" content="لابتوبات، جوالات، أجهزة لوحية وإلكترونيات بأفضل الأسعار — اكتشف الآن">
+<meta name="twitter:image" content="assets/og-image.svg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" }}
+</script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header class="header">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 48 48">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/>
+        </linearGradient></defs>
+        <path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="none" stroke="url(#lg)" stroke-width="2"/>
+        <path d="M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>Siryan <b>Technology</b></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="shop.html">المتجر</a>
+      <a href="about.html">من نحن</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="ai.html" class="ai-link">OMO</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn"><span id="cart-count">0</span></button>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>اكتشف <span class="grad">أحدث التقنيات</span><br>بين يديك</h1>
+      <p>لابتوبات، جوالات، وأجهزة لوحية أصلية بضمان موثوق. تسوّق بذكاء مع مساعدنا الذكي <b>OMO</b> ليختار لك الجهاز المثالي.</p>
+      <div class="hero-cta">
+        <a href="shop.html" class="btn btn-primary">تسوّق الآن <span aria-hidden="true">←</span></a>
+        <a href="ai.html" class="btn btn-ghost">تحدث مع OMO</a>
+      </div>
+
+      <!-- Proof row: shows real content immediately -->
+      <div class="hero-showcase">
+        <a href="shop.html#laptops" class="showcase-chip">
+          <span class="chip-icon">💻</span>
+          <div>
+            <small>الأكثر طلباً</small>
+            <strong>MacBook Pro M3</strong>
+          </div>
+        </a>
+        <a href="shop.html#mobiles" class="showcase-chip">
+          <span class="chip-icon">📱</span>
+          <div>
+            <small>وصل حديثاً</small>
+            <strong>iPhone 15 Pro Max</strong>
+          </div>
+        </a>
+        <a href="shop.html#electronics" class="showcase-chip">
+          <span class="chip-icon">🎧</span>
+          <div>
+            <small>عرض مميز</small>
+            <strong>Sony WH-1000XM5</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CATEGORIES -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">تسوّق حسب <span>الفئة</span></h2>
+        <p class="section-sub">اختر الفئة التي تهمّك وابدأ التصفح</p>
+      </div>
+    </div>
+    <div class="cats">
+      <a href="shop.html#laptops" class="cat-card reveal">
+        <div class="ico">💻</div><h3>اللابتوبات</h3><p>للأداء والاحترافية</p>
+      </a>
+      <a href="shop.html#mobiles" class="cat-card reveal">
+        <div class="ico">📱</div><h3>الهواتف الذكية</h3><p>أحدث الإصدارات</p>
+      </a>
+      <a href="shop.html#tablets" class="cat-card reveal">
+        <div class="ico">📟</div><h3>الأجهزة اللوحية</h3><p>للإبداع والترفيه</p>
+      </a>
+      <a href="shop.html#electronics" class="cat-card reveal">
+        <div class="ico">🎧</div><h3>إلكترونيات</h3><p>سماعات، ساعات، وأكثر</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">منتجات <span>مميزة</span></h2>
+        <p class="section-sub">أفضل ما لدينا لهذا الأسبوع</p>
+      </div>
+      <a href="shop.html" class="btn btn-ghost">عرض الكل</a>
+    </div>
+    <div class="products-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="about-card reveal" style="text-align:center;padding:60px 30px">
+      <h2 style="font-family:var(--font-heading);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:14px;color:var(--navy-900)">لا تعرف ماذا تختار؟</h2>
+      <p style="color:var(--gray-600);margin-bottom:28px;font-size:1.05rem;max-width:600px;margin-inline:auto">دع مساعدنا الذكي <b style="color:var(--sky-700)">OMO</b> يساعدك في العثور على الجهاز المثالي حسب ميزانيتك واحتياجك.</p>
+      <a href="ai.html" class="btn btn-primary">تحدث مع OMO الآن</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <svg viewBox="0 0 48 48" style="width:32px;height:32px">
+            <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/>
+            </linearGradient></defs>
+            <path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="none" stroke="url(#lg2)" stroke-width="2"/>
+            <path d="M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33" fill="none" stroke="url(#lg2)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>Siryan <b>Technology</b></span>
+        </div>
+        <p class="tagline">وجهتك الأولى لأحدث الأجهزة الإلكترونية الأصلية بأفضل الأسعار والجودة في سوريا.</p>
+        <div class="social">
+          <a href="#" title="Facebook" aria-label="Facebook"></a>
+          <a href="#" title="Instagram" aria-label="Instagram"></a>
+          <a href="#" title="Twitter" aria-label="Twitter"></a>
+          <a href="https://wa.me/963984900271" title="WhatsApp" aria-label="WhatsApp"></a>
+        </div>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <p><a href="index.html">الرئيسية</a></p>
+        <p><a href="shop.html">المتجر</a></p>
+        <p><a href="about.html">من نحن</a></p>
+        <p><a href="contact.html">تواصل معنا</a></p>
+      </div>
+      <div>
+        <h4>الفئات</h4>
+        <p><a href="shop.html#laptops">لابتوبات</a></p>
+        <p><a href="shop.html#mobiles">جوالات</a></p>
+        <p><a href="shop.html#tablets">أجهزة لوحية</a></p>
+        <p><a href="shop.html#electronics">إلكترونيات</a></p>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <p>📍 دمشق، سوريا</p>
+        <p>📞 +963 984 900 271</p>
+        <p>✉️ info@siryan-tech.com</p>
+        <p>🕐 السبت – الخميس: 9ص – 10م</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copyright">© 2025 Siryan Technology — جميع الحقوق محفوظة</div>
+      <div class="pay-logos">
+        <span>شام كاش</span>
+        <span>Visa</span>
+        <span>Mastercard</span>
+        <span>الدفع عند الاستلام</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/963984900271" class="wa-float" title="واتساب">💬</a>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script type="module" src="assets/scene.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    let featured = PRODUCTS.filter(p => p.isFeatured);
+    if (!featured.length) {
+      featured = ['L01','M01','M03','T01','E01','E07']
+        .map(id => PRODUCTS.find(p => p.id === id))
+        .filter(Boolean);
+    }
+    renderGrid(document.getElementById('featured-grid'), featured.slice(0, 8));
+  });
+</script>
+</body>
+</html>

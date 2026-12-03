@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المتجر | Siryan Technology</title>
+<meta name="description" content="تسوق اللابتوبات، الجوالات، الأجهزة اللوحية والإلكترونيات. فلترة حسب السعر والحالة ونوع الجهاز مع بحث لكل قسم.">
+<meta name="keywords" content="متجر الكترونيات, لابتوب للبيع, جوال للبيع, ايباد, اكسسوارات الكترونية, Siryan Technology">
+<meta property="og:title" content="متجر Siryan Technology — لابتوبات وجوالات وإلكترونيات">
+<meta property="og:description" content="تصفح آلاف المنتجات مع فلترة ذكية وبحث لكل قسم.">
+<meta property="og:image" content="assets/og-image.svg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" }}</script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header class="header">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>
+      <path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="none" stroke="url(#lg)" stroke-width="2"/>
+      <path d="M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Siryan <b>Technology</b></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="shop.html">المتجر</a>
+      <a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+      <a href="ai.html" class="ai-link">OMO</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn"> <span id="cart-count">0</span></button>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> <span style="color:var(--sky-700)">المتجر</span></div>
+    <h1>تسوّق <span>كل الفئات</span></h1>
+    <p>فلترة متقدمة حسب نوع الجهاز، السعر، والحالة.</p>
+  </div>
+</div>
+
+<div class="container" id="shop-root">
+  <!-- MASTER FILTER -->
+  <div class="filter-bar reveal">
+    <div class="search-wrap">
+      <input type="search" class="master-search" placeholder="ابحث في جميع المنتجات...">
+    </div>
+    <select class="master-type">
+      <option value="all">كل الأجهزة</option>
+      <option value="laptops">💻 لابتوبات</option>
+      <option value="mobiles">📱 جوالات</option>
+      <option value="tablets">📟 أجهزة لوحية</option>
+      <option value="electronics">🎧 إلكترونيات</option>
+    </select>
+    <select class="master-sort">
+      <option value="newest">الأحدث أولاً</option>
+      <option value="oldest">الأقدم أولاً</option>
+      <option value="price-desc">السعر: من الأعلى للأقل</option>
+      <option value="price-asc">السعر: من الأقل للأعلى</option>
+    </select>
+    <select class="master-cond">
+      <option value="all">الكل (جديد ومستعمل)</option>
+      <option value="new">جديد فقط</option>
+      <option value="used">مستعمل فقط</option>
+    </select>
+  </div>
+
+  <!-- LAPTOPS -->
+  <section class="category-section" data-cat="laptops" id="laptops">
+    <div class="category-head">
+      <h2><span class="ico">💻</span> اللابتوبات <span class="count">0 منتج</span></h2>
+      <div class="section-controls">
+        <div class="mini-search"><input type="search" class="section-search" placeholder="ابحث في اللابتوبات..."></div>
+        <select class="section-sort">
+          <option value="newest">الأحدث</option><option value="oldest">الأقدم</option>
+          <option value="price-desc">السعر ↓</option><option value="price-asc">السعر ↑</option>
+        </select>
+        <select class="section-cond">
+          <option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid"></div>
+  </section>
+
+  <!-- MOBILES -->
+  <section class="category-section" data-cat="mobiles" id="mobiles">
+    <div class="category-head">
+      <h2><span class="ico">📱</span> الهواتف الذكية <span class="count">0 منتج</span></h2>
+      <div class="section-controls">
+        <div class="mini-search"><input type="search" class="section-search" placeholder="ابحث في الجوالات..."></div>
+        <select class="section-sort">
+          <option value="newest">الأحدث</option><option value="oldest">الأقدم</option>
+          <option value="price-desc">السعر ↓</option><option value="price-asc">السعر ↑</option>
+        </select>
+        <select class="section-cond">
+          <option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid"></div>
+  </section>
+
+  <!-- TABLETS -->
+  <section class="category-section" data-cat="tablets" id="tablets">
+    <div class="category-head">
+      <h2><span class="ico">📟</span> الأجهزة اللوحية <span class="count">0 منتج</span></h2>
+      <div class="section-controls">
+        <div class="mini-search"><input type="search" class="section-search" placeholder="ابحث في الأجهزة اللوحية..."></div>
+        <select class="section-sort">
+          <option value="newest">الأحدث</option><option value="oldest">الأقدم</option>
+          <option value="price-desc">السعر ↓</option><option value="price-asc">السعر ↑</option>
+        </select>
+        <select class="section-cond">
+          <option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid"></div>
+  </section>
+
+  <!-- ELECTRONICS -->
+  <section class="category-section" data-cat="electronics" id="electronics">
+    <div class="category-head">
+      <h2><span class="ico">🎧</span> الإلكترونيات <span class="count">0 منتج</span></h2>
+      <div class="section-controls">
+        <div class="mini-search"><input type="search" class="section-search" placeholder="ابحث في الإلكترونيات..."></div>
+        <select class="section-sort">
+          <option value="newest">الأحدث</option><option value="oldest">الأقدم</option>
+          <option value="price-desc">السعر ↓</option><option value="price-asc">السعر ↑</option>
+        </select>
+        <select class="section-cond">
+          <option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid"></div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span>Siryan <b>Technology</b></span></div>
+        <p>وجهتك الأولى لأحدث الأجهزة الإلكترونية بأفضل الأسعار والجودة.</p>
+        <div class="social"><a href="#">📘</a><a href="#">📷</a><a href="#">🐦</a><a href="https://wa.me/963900000000">💬</a></div>
+      </div>
+      <div><h4>روابط سريعة</h4><p><a href="index.html">الرئيسية</a></p><p><a href="shop.html">المتجر</a></p><p><a href="about.html">من نحن</a></p><p><a href="contact.html">تواصل</a></p></div>
+      <div><h4>الفئات</h4><p><a href="#laptops">لابتوبات</a></p><p><a href="#mobiles">جوالات</a></p><p><a href="#tablets">لوحية</a></p><p><a href="#electronics">إلكترونيات</a></p></div>
+      <div><h4>تواصل</h4><p>📍 دمشق، سوريا</p><p>📞 +963 900 000 000</p><p>✉️ info@siryan-tech.com</p></div>
+    </div>
+    <div class="copyright">© 2025 Siryan Technology — جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/963984900271" class="wa-float">💬</a>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script type="module" src="assets/scene.js"></script>
+</body>
+</html>

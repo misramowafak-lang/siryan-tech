@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا | Siryan Technology</title>
+<meta name="description" content="تواصل مع فريق Siryan Technology لأي استفسار حول المنتجات، الطلبات، أو الدعم الفني. متاحون 24/7.">
+<meta name="keywords" content="تواصل, اتصل بنا, دعم فني, Siryan Technology, خدمة العملاء">
+<meta property="og:title" content="تواصل معنا | Siryan Technology">
+<meta property="og:description" content="نحن هنا لمساعدتك 24/7. تواصل معنا عبر الهاتف، الواتساب أو البريد.">
+<meta property="og:image" content="assets/og-image.svg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" }}</script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header class="header">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs>
+      <path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="none" stroke="url(#lg)" stroke-width="2"/>
+      <path d="M30 15 C30 15 20 15 18 20 C16 25 30 23 28 30 C26 35 16 33 16 33" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Siryan <b>Technology</b></span></a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="shop.html">المتجر</a>
+      <a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+      <a href="ai.html" class="ai-link">🤖 OMO</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> <span style="color:var(--cyan)">تواصل معنا</span></div>
+    <h1>نحن <span>هنا لمساعدتك</span></h1>
+    <p>فريقنا متاح 24/7 لأي استفسار أو طلب.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item reveal"><div class="ico">📞</div><div><h4>اتصل بنا</h4><a href="tel:+963900000000">+963 900 000 000</a></div></div>
+      <div class="contact-item reveal"><div class="ico">💬</div><div><h4>واتساب</h4><a href="https://wa.me/963900000000">راسلنا مباشرة على واتساب</a></div></div>
+      <div class="contact-item reveal"><div class="ico">✉️</div><div><h4>البريد الإلكتروني</h4><a href="mailto:info@siryan-tech.com">info@siryan-tech.com</a></div></div>
+      <div class="contact-item reveal"><div class="ico">📍</div><div><h4>الموقع</h4><p>دمشق، سوريا — شارع الحمرا، مبنى 12</p></div></div>
+      <div class="contact-item reveal"><div class="ico">🕒</div><div><h4>أوقات العمل</h4><p>السبت – الخميس: 9 صباحاً – 10 مساءً</p><p>الجمعة: 2 مساءً – 10 مساءً</p></div></div>
+      <div class="contact-item reveal"><div class="ico">🤖</div><div><h4>مساعد OMO</h4><p>متاح 24/7 للإجابة على أسئلتك واقتراح أفضل جهاز.</p></div></div>
+    </div>
+
+    <form class="contact-form reveal" id="contact-form">
+      <h3>✉️ أرسل لنا رسالة</h3>
+      <div class="alert" id="alert"></div>
+      <div class="form-row">
+        <div class="field"><label>الاسم الكامل</label><input type="text" name="name" required placeholder="مثال: أحمد محمد"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" name="email" required placeholder="you@example.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>رقم الهاتف</label><input type="tel" name="phone" placeholder="+963 ..."></div>
+        <div class="field"><label>الموضوع</label>
+          <select name="subject">
+            <option>استفسار عن منتج</option><option>طلب دعم</option>
+            <option>متابعة طلب</option><option>شراكة</option><option>أخرى</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>الرسالة</label><textarea name="message" required placeholder="اكتب رسالتك هنا..."></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">📨 إرسال الرسالة</button>
+    </form>
+  </div>
+
+  <div class="map-wrap reveal">
+    <div class="pin">📍</div>
+    <p>دمشق، سوريا — مبنى Siryan Technology</p>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container"><div class="copyright">© 2025 Siryan Technology — جميع الحقوق محفوظة.</div></div>
+</footer>
+<a href="https://wa.me/963984900271" class="wa-float">💬</a>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script type="module" src="assets/scene.js"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = document.getElementById('alert');
+  a.className = 'alert ok';
+  a.textContent = '✅ تم إرسال رسالتك بنجاح! سنرد عليك في أقرب وقت.';
+  e.target.reset();
+  setTimeout(() => a.className = 'alert', 5000);
+});
+</script>
+</body>
+</html>
